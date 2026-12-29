@@ -1,0 +1,70 @@
+<?php
+
+try {
+    require_once __DIR__ . '/app/bootstrap.php';
+    require_once __DIR__ . '/app/controllers/AuthController.php';
+    require_once __DIR__ . '/app/controllers/ShopController.php';
+
+    $authController = new AuthController($conn);
+    $shopController = new ShopController();
+    $page = isset($_GET['page']) && is_string($_GET['page']) ? $_GET['page'] : 'login';
+    $action = isset($_GET['action']) && is_string($_GET['action']) ? $_GET['action'] : '';
+
+    if ($action === 'logout') {
+        $authController->logout();
+        exit;
+    }
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        switch ($page) {
+            case 'login':
+                $authController->login();
+                break;
+            case 'setup':
+                $authController->createFirstUser();
+                break;
+            default:
+                http_response_code(405);
+                header('Allow: GET, POST');
+                echo 'Method not allowed.';
+                exit;
+        }
+    }
+
+    switch ($page) {
+        case 'login':
+            $authController->showLogin();
+            break;
+        case 'setup':
+            $authController->showSetup();
+            break;
+        case 'dashboard':
+            require_user();
+            $shopController->dashboard();
+            break;
+        default:
+            http_response_code(404);
+            echo 'Page not found.';
+    }
+} catch (mysqli_sql_exception $exception) {
+    error_log($exception->getMessage());
+    http_response_code(503);
+    ?>
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Database setup required - Fieldstock</title>
+        <link rel="stylesheet" href="assets/css/style.css">
+    </head>
+    <body class="database-error-page">
+        <main class="database-error-card">
+            <p class="store-access">Fieldstock setup</p>
+            <h1>Database setup required</h1>
+            <p>Start MySQL in XAMPP and import <code>database/schema.sql</code> using phpMyAdmin, then reload this page.</p>
+        </main>
+    </body>
+    </html>
+    <?php
+}

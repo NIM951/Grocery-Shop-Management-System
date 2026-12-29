@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 28, 2026 at 10:16 AM
+-- Generation Time: Dec 29, 2026 at 10:49 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -94,9 +94,9 @@ CREATE TABLE `product` (
 INSERT INTO `product` (`Product_ID`, `Product_Name`, `Category_ID`, `Supplier_ID`, `Unit_Price`, `Quantity`, `Expiry_Date`) VALUES
 ('P001', 'White Rice', 'CAT001', 'SUP001', 250.00, 100, '2027-06-30'),
 ('P002', 'Milk Powder', 'CAT003', 'SUP002', 1200.00, 50, '2027-05-30'),
-('P003', 'Bottled Water', 'CAT002', 'SUP003', 100.00, 150, '2027-12-31'),
-('P004', 'Biscuits', 'CAT004', 'SUP004', 180.00, 80, '2027-04-30'),
-('P005', 'Dishwashing Liquid', 'CAT005', 'SUP005', 350.00, 40, '2027-10-31');
+('P003', 'Bottled Water', 'CAT002', 'SUP003', 100.00, 6, '2027-12-31'),
+('P004', 'Biscuits', 'CAT004', 'SUP004', 180.00, 5, '2027-04-30'),
+('P005', 'Dishwashing Liquid', 'CAT005', 'SUP005', 350.00, 9, '2027-10-31');
 
 -- --------------------------------------------------------
 
@@ -274,6 +274,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`User_ID`, `Username`, `Password`, `Full_Name`, `Email`, `Role`, `Contact_Number`) VALUES
+('E62E2C2937', 'fieldadmin', '$2y$10$t.NsNpsxSfA6H/hCtYgelOpcI4HswCD/vcPDO1F1fHDX4zZRKl7/6', 'Store Admin', NULL, 'Admin', NULL),
 ('U001', 'admin01', 'demo_hash_001', 'Nimal Perera', 'nimal@gmail.com', 'Admin', '0771111111'),
 ('U002', 'cashier01', 'demo_hash_002', 'Kamal Silva', 'kamal@gmail.com', 'Cashier', '0772222222'),
 ('U003', 'manager01', 'demo_hash_003', 'Amal Fernando', 'amal@gmail.com', 'Manager', '0773333333'),
