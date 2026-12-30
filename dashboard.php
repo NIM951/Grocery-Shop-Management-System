@@ -13,9 +13,46 @@
         </span>
     </div>
 
+    <?php if ($success !== ''): ?>
+        <p class="success-alert" role="status"><?= h($success) ?></p>
+    <?php endif; ?>
+
     <div class="dashboard-section-heading">
         <div>
-            <p class="topbar-kicker">Overview</p>
+            <p class="topbar-kicker">Inventory</p>
+            <h2>Live totals</h2>
+        </div>
+    </div>
+
+    <div class="overview-grid">
+        <article class="overview-card">
+            <span class="overview-icon icon-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="m3 7 9-4 9 4-9 4-9-4Z"></path>
+                    <path d="M3 7v10l9 4 9-4V7M12 11v10"></path>
+                </svg>
+            </span>
+            <p class="overview-label">Total products</p>
+            <h3><?= h((string) $totalProducts) ?></h3>
+            <p class="overview-note">Products recorded in inventory</p>
+        </article>
+
+        <article class="overview-card">
+            <span class="overview-icon icon-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 20V9l8-5 8 5v11h-6v-6h-4v6H4Z"></path>
+                    <path d="M9 10h.01M15 10h.01"></path>
+                </svg>
+            </span>
+            <p class="overview-label">Total suppliers</p>
+            <h3><?= h((string) $totalSuppliers) ?></h3>
+            <p class="overview-note">Suppliers recorded in database</p>
+        </article>
+    </div>
+
+    <div class="dashboard-section-heading">
+        <div>
+            <p class="topbar-kicker">Account</p>
             <h2>Account status</h2>
         </div>
     </div>
@@ -62,7 +99,7 @@
         <span class="note-indicator" aria-hidden="true"></span>
         <div>
             <strong>Dashboard is ready</strong>
-            <p>This starter dashboard contains your account overview. No inventory or sales data is being shown yet.</p>
+            <p>Product and supplier totals are read directly from the database. Sales details are not shown yet.</p>
         </div>
     </aside>
 </section>

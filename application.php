@@ -21,7 +21,7 @@
 
             <p class="sidebar-label">Workspace</p>
             <nav aria-label="Main navigation">
-                <a class="nav-link active" href="index.php?page=dashboard" aria-current="page">
+                <a class="nav-link <?= $activePage === 'dashboard' ? 'active' : '' ?>" href="index.php?page=dashboard" <?= $activePage === 'dashboard' ? 'aria-current="page"' : '' ?>>
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="3.5" y="3.5" width="7" height="7" rx="1"></rect>
                         <rect x="13.5" y="3.5" width="7" height="7" rx="1"></rect>
@@ -29,6 +29,20 @@
                         <rect x="13.5" y="13.5" width="7" height="7" rx="1"></rect>
                     </svg>
                     Dashboard
+                </a>
+                <a class="nav-link <?= $activePage === 'categories' ? 'active' : '' ?>" href="index.php?page=categories" <?= $activePage === 'categories' ? 'aria-current="page"' : '' ?>>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 5h16v14H4z"></path>
+                        <path d="M8 9h8M8 13h8M8 17h4"></path>
+                    </svg>
+                    Categories
+                </a>
+                <a class="nav-link <?= $activePage === 'products' ? 'active' : '' ?>" href="index.php?page=products" <?= $activePage === 'products' ? 'aria-current="page"' : '' ?>>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 7 12 3l9 4-9 4-9-4Z"></path>
+                        <path d="M3 7v10l9 4 9-4V7M12 11v10"></path>
+                    </svg>
+                    Products
                 </a>
             </nav>
 

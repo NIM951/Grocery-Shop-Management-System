@@ -6,7 +6,7 @@ try {
     require_once __DIR__ . '/app/controllers/ShopController.php';
 
     $authController = new AuthController($conn);
-    $shopController = new ShopController();
+    $shopController = new ShopController($conn);
     $page = isset($_GET['page']) && is_string($_GET['page']) ? $_GET['page'] : 'login';
     $action = isset($_GET['action']) && is_string($_GET['action']) ? $_GET['action'] : '';
 
@@ -22,6 +22,14 @@ try {
                 break;
             case 'setup':
                 $authController->createFirstUser();
+                break;
+            case 'categories':
+                require_user();
+                $shopController->createCategory();
+                break;
+            case 'products':
+                require_user();
+                $shopController->createProduct();
                 break;
             default:
                 http_response_code(405);
@@ -41,6 +49,14 @@ try {
         case 'dashboard':
             require_user();
             $shopController->dashboard();
+            break;
+        case 'categories':
+            require_user();
+            $shopController->categories();
+            break;
+        case 'products':
+            require_user();
+            $shopController->products();
             break;
         default:
             http_response_code(404);

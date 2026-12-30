@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 29, 2026 at 10:49 AM
+-- Generation Time: Dec 30, 2026 at 11:55 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -43,7 +43,8 @@ INSERT INTO `categories` (`Category_ID`, `Category_Name`, `Description`, `Status
 ('CAT002', 'Beverages', 'Drinks and beverages', 'Active'),
 ('CAT003', 'Dairy Products', 'Milk and dairy items', 'Active'),
 ('CAT004', 'Snacks', 'Biscuits and snacks', 'Active'),
-('CAT005', 'Household Items', 'Daily household products', 'Active');
+('CAT005', 'Household Items', 'Daily household products', 'Active'),
+('CAT006', 'Stationaries', 'books,pen,pensil', 'Active');
 
 -- --------------------------------------------------------
 
@@ -96,7 +97,14 @@ INSERT INTO `product` (`Product_ID`, `Product_Name`, `Category_ID`, `Supplier_ID
 ('P002', 'Milk Powder', 'CAT003', 'SUP002', 1200.00, 50, '2027-05-30'),
 ('P003', 'Bottled Water', 'CAT002', 'SUP003', 100.00, 6, '2027-12-31'),
 ('P004', 'Biscuits', 'CAT004', 'SUP004', 180.00, 5, '2027-04-30'),
-('P005', 'Dishwashing Liquid', 'CAT005', 'SUP005', 350.00, 9, '2027-10-31');
+('P005', 'Dishwashing Liquid', 'CAT005', 'SUP005', 350.00, 9, '2027-10-31'),
+('P006', 'Baby Soap', 'CAT005', 'SUP005', 135.00, 10, NULL),
+('P007', 'SunLight Soap', 'CAT005', 'SUP003', 145.00, 12, NULL),
+('P008', 'Green Tea', 'CAT002', 'SUP002', 450.00, 24, NULL),
+('P009', 'Tomato Sauce', 'CAT004', 'SUP004', 320.00, 18, NULL),
+('P010', 'Cooking Oil', 'CAT001', 'SUP001', 680.00, 20, NULL),
+('P011', 'Corn Flakes', 'CAT004', 'SUP004', 550.00, 15, NULL),
+('P012', 'Hand Wash', 'CAT005', 'SUP005', 275.00, 30, NULL);
 
 -- --------------------------------------------------------
 
