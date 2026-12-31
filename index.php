@@ -4,9 +4,17 @@ try {
     require_once __DIR__ . '/app/bootstrap.php';
     require_once __DIR__ . '/app/controllers/AuthController.php';
     require_once __DIR__ . '/app/controllers/ShopController.php';
+    require_once __DIR__ . '/app/controllers/SupplierController.php';
+    require_once __DIR__ . '/app/controllers/OperationsController.php';
+    require_once __DIR__ . '/app/controllers/ReportController.php';
+    require_once __DIR__ . '/app/controllers/UserController.php';
 
     $authController = new AuthController($conn);
     $shopController = new ShopController($conn);
+    $supplierController = new SupplierController($conn);
+    $operationsController = new OperationsController($conn);
+    $reportController = new ReportController($conn);
+    $userController = new UserController($conn);
     $page = isset($_GET['page']) && is_string($_GET['page']) ? $_GET['page'] : 'login';
     $action = isset($_GET['action']) && is_string($_GET['action']) ? $_GET['action'] : '';
 
@@ -30,6 +38,30 @@ try {
             case 'products':
                 require_user();
                 $shopController->createProduct();
+                break;
+            case 'suppliers':
+                require_user();
+                $supplierController->handlePost();
+                break;
+            case 'purchases':
+                require_user();
+                $operationsController->createPurchase();
+                break;
+            case 'sales':
+                require_user();
+                $operationsController->createSale();
+                break;
+            case 'payments':
+                require_user();
+                $operationsController->createPayment();
+                break;
+            case 'stock':
+                require_user();
+                $operationsController->adjustStock();
+                break;
+            case 'users':
+                require_role(array('Admin'));
+                $userController->handlePost();
                 break;
             default:
                 http_response_code(405);
@@ -57,6 +89,34 @@ try {
         case 'products':
             require_user();
             $shopController->products();
+            break;
+        case 'suppliers':
+            require_user();
+            $supplierController->index();
+            break;
+        case 'purchases':
+            require_user();
+            $operationsController->purchases();
+            break;
+        case 'sales':
+            require_user();
+            $operationsController->sales();
+            break;
+        case 'payments':
+            require_user();
+            $operationsController->payments();
+            break;
+        case 'stock':
+            require_user();
+            $operationsController->stock();
+            break;
+        case 'reports':
+            require_user();
+            $reportController->index();
+            break;
+        case 'users':
+            require_role(array('Admin'));
+            $userController->index();
             break;
         default:
             http_response_code(404);
