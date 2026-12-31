@@ -19,6 +19,62 @@
 
     <div class="dashboard-section-heading">
         <div>
+            <p class="topbar-kicker">Attention required</p>
+            <h2>Inventory notifications</h2>
+        </div>
+        <div class="notification-actions">
+            <a class="text-link" href="index.php?page=reports&amp;type=low_stock">Low-stock details</a>
+            <a class="text-link" href="index.php?page=reports&amp;type=expiry">Expiry details</a>
+            <a class="text-link" href="index.php?page=stock">Stock management</a>
+        </div>
+    </div>
+
+    <div class="overview-grid notification-counts">
+        <article class="overview-card">
+            <p class="overview-label">Out of stock</p>
+            <h3><?= h((string) $notificationTotals['out_of_stock']) ?></h3>
+        </article>
+        <article class="overview-card">
+            <p class="overview-label">Low stock</p>
+            <h3><?= h((string) $notificationTotals['low_stock']) ?></h3>
+        </article>
+        <article class="overview-card">
+            <p class="overview-label">Expiring within 30 days</p>
+            <h3><?= h((string) $notificationTotals['expiring']) ?></h3>
+        </article>
+    </div>
+
+    <?php if (count($notifications) > 0): ?>
+        <div class="management-table-wrap notification-table-wrap">
+            <table class="management-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Product</th>
+                        <th scope="col">Alert</th>
+                        <th scope="col">Quantity</th>
+                        <th scope="col">Reorder level</th>
+                        <th scope="col">Expiry date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($notifications as $notification): ?>
+                        <tr>
+                            <td><?= h($notification['Product_Name']) ?></td>
+                            <td><?= h($notification['Alert']) ?></td>
+                            <td><?= h((string) $notification['Quantity']) ?></td>
+                            <td><?= h((string) $notification['Reorder_Level']) ?></td>
+                            <td><?= h($notification['Expiry_Date'] !== null ? $notification['Expiry_Date'] : '-') ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php else: ?>
+        <p class="management-empty">No low-stock or expiry alerts right now.</p>
+    <?php endif; ?>
+
+    <div class="dashboard-section-heading">
+        <div>
             <p class="topbar-kicker">Inventory</p>
             <h2>Live totals</h2>
         </div>
@@ -99,7 +155,7 @@
         <span class="note-indicator" aria-hidden="true"></span>
         <div>
             <strong>Dashboard is ready</strong>
-            <p>Product and supplier totals are read directly from the database. Sales details are not shown yet.</p>
+            <p>Purchases and sales update stock automatically, with each movement recorded in the inventory history.</p>
         </div>
     </aside>
 </section>

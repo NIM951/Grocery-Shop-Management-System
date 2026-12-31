@@ -49,15 +49,23 @@ class AuthController
         }
 
         $statement = $this->conn->prepare(
-            'SELECT User_ID, Username, Full_Name, Password, Role FROM users WHERE Username = ? LIMIT 1'
+            'SELECT User_ID, Username, Full_Name, Password, Role, Status
+             FROM users
+             WHERE Username = ? OR Email = ?
+             LIMIT 1'
         );
-        $statement->bind_param('s', $username);
+        $statement->bind_param('ss', $username, $username);
         $statement->execute();
         $user = $statement->get_result()->fetch_assoc();
         $statement->close();
 
         if (!$user) {
             $_SESSION['_flash_error'] = 'The username or password is incorrect.';
+            redirect_to('index.php');
+        }
+
+        if ($user['Status'] !== 'Active') {
+            $_SESSION['_flash_error'] = 'This account is inactive. Contact an administrator.';
             redirect_to('index.php');
         }
 
@@ -88,6 +96,7 @@ class AuthController
             'full_name' => $user['Full_Name'],
             'role' => $user['Role']
         );
+        $_SESSION['_flash_success'] = 'Login completed successfully.';
 
         redirect_to('index.php?page=dashboard');
     }
@@ -136,7 +145,7 @@ class AuthController
             ? $_POST['password']
             : '';
 
-        if ($fullName === '' || strlen($fullName) > 400) {
+        if ($fullName === '' || mb_strlen($fullName, 'UTF-8') > 100) {
             $_SESSION['_flash_error'] = 'Enter your name (up to 100 characters).';
             redirect_to('index.php?page=setup');
         }
