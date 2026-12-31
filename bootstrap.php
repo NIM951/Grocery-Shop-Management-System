@@ -1,6 +1,7 @@
 <?php
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+ini_set('session.use_strict_mode', '1');
 
 $scriptDirectory = str_replace('\\', '/', dirname(isset($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : '/'));
 $sessionPath = rtrim($scriptDirectory, '/');
