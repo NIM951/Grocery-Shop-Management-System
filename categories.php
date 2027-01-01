@@ -16,23 +16,42 @@
 
     <div class="management-grid">
         <section class="management-card" aria-labelledby="add-category-heading">
-            <h2 id="add-category-heading">Add new category</h2>
-            <p class="management-card-intro">Create a category for organizing your products.</p>
+            <h2 id="add-category-heading"><?= $editingCategory ? 'Edit category' : 'Add new category' ?></h2>
+            <p class="management-card-intro">
+                <?= $editingCategory ? 'Update category details and status.' : 'Create a category for organizing your products.' ?>
+            </p>
 
             <form class="management-form" action="index.php?page=categories" method="post">
                 <input type="hidden" name="_csrf_token" value="<?= h($csrfToken) ?>">
+                <input type="hidden" name="category_action" value="<?= $editingCategory ? 'edit' : 'create' ?>">
+                <?php if ($editingCategory): ?>
+                    <input type="hidden" name="category_id" value="<?= h($editingCategory['Category_ID']) ?>">
+                <?php endif; ?>
 
                 <div class="management-field">
                     <label for="category_name">Category name</label>
-                    <input type="text" id="category_name" name="category_name" maxlength="100" required>
+                    <input type="text" id="category_name" name="category_name" maxlength="100" value="<?= h($editingCategory ? $editingCategory['Category_Name'] : '') ?>" required>
                 </div>
 
                 <div class="management-field">
                     <label for="description">Description <span>(optional)</span></label>
-                    <textarea id="description" name="description" maxlength="200" rows="4"></textarea>
+                    <textarea id="description" name="description" maxlength="200" rows="4"><?= h($editingCategory && $editingCategory['Description'] !== null ? $editingCategory['Description'] : '') ?></textarea>
                 </div>
 
-                <button class="login-button management-submit" type="submit">Add category</button>
+                <?php if ($editingCategory): ?>
+                    <div class="management-field">
+                        <label for="category_status">Status</label>
+                        <select id="category_status" name="status" required>
+                            <option value="Active" <?= $editingCategory['Status'] === 'Active' ? 'selected' : '' ?>>Active</option>
+                            <option value="Inactive" <?= $editingCategory['Status'] === 'Inactive' ? 'selected' : '' ?>>Inactive</option>
+                        </select>
+                    </div>
+                <?php endif; ?>
+
+                <button class="login-button management-submit" type="submit"><?= $editingCategory ? 'Save changes' : 'Add category' ?></button>
+                <?php if ($editingCategory): ?>
+                    <a class="text-link" href="index.php?page=categories">Cancel editing</a>
+                <?php endif; ?>
             </form>
         </section>
 
@@ -49,6 +68,7 @@
                                 <th scope="col">Products</th>
                                 <th scope="col">Description</th>
                                 <th scope="col">Status</th>
+                                <th scope="col">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -68,6 +88,18 @@
                                     </td>
                                     <td><?= h($category['Description'] !== null && $category['Description'] !== '' ? $category['Description'] : '-') ?></td>
                                     <td><?= h($category['Status'] !== null && $category['Status'] !== '' ? $category['Status'] : '-') ?></td>
+                                    <td>
+                                        <a class="text-link" href="index.php?page=categories&amp;edit=<?= rawurlencode($category['Category_ID']) ?>">Edit</a>
+                                        <?php if ($category['Status'] === 'Active'): ?>
+                                            <a class="text-link" href="index.php?page=products&amp;new_category_id=<?= rawurlencode($category['Category_ID']) ?>#product-form">Add product</a>
+                                        <?php endif; ?>
+                                        <form action="index.php?page=categories" method="post" onsubmit="return confirm('Delete this category? Categories assigned to products cannot be deleted.');">
+                                            <input type="hidden" name="_csrf_token" value="<?= h($csrfToken) ?>">
+                                            <input type="hidden" name="category_action" value="delete">
+                                            <input type="hidden" name="category_id" value="<?= h($category['Category_ID']) ?>">
+                                            <button class="text-link" type="submit">Delete</button>
+                                        </form>
+                                    </td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>

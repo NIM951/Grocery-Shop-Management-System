@@ -33,11 +33,11 @@ try {
                 break;
             case 'categories':
                 require_user();
-                $shopController->createCategory();
+                $shopController->handleCategoryPost();
                 break;
             case 'products':
                 require_user();
-                $shopController->createProduct();
+                $shopController->handleProductPost();
                 break;
             case 'suppliers':
                 require_user();

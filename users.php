@@ -58,7 +58,15 @@
 
                     <div class="management-field">
                         <label for="password">New password <span>(optional)</span></label>
-                        <input type="password" id="password" name="password" minlength="12" maxlength="72" autocomplete="new-password">
+                        <div class="password-wrap">
+                            <input type="password" id="password" name="password" minlength="12" maxlength="72" autocomplete="new-password">
+                            <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" aria-controls="password">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12Z"></path>
+                                    <circle cx="12" cy="12" r="2.5"></circle>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
 
                     <button class="login-button management-submit" type="submit">Save changes</button>
@@ -101,7 +109,15 @@
 
                     <div class="management-field">
                         <label for="password">Password</label>
-                        <input type="password" id="password" name="password" minlength="12" maxlength="72" autocomplete="new-password" required>
+                        <div class="password-wrap">
+                            <input type="password" id="password" name="password" minlength="12" maxlength="72" autocomplete="new-password" required>
+                            <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" aria-controls="password">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12Z"></path>
+                                    <circle cx="12" cy="12" r="2.5"></circle>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
 
                     <button class="login-button management-submit" type="submit">Add user</button>
@@ -176,3 +192,16 @@
         </section>
     </div>
 </section>
+
+<script>
+    document.querySelectorAll(".password-toggle").forEach(function (passwordToggle) {
+        const passwordInput = passwordToggle.closest(".password-wrap").querySelector("input");
+
+        passwordToggle.addEventListener("click", function () {
+            const showPassword = passwordInput.type === "password";
+            passwordInput.type = showPassword ? "text" : "password";
+            this.setAttribute("aria-pressed", String(showPassword));
+            this.setAttribute("aria-label", showPassword ? "Hide password" : "Show password");
+        });
+    });
+</script>
