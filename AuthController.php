@@ -22,7 +22,7 @@ class AuthController
         unset($_SESSION['_flash_error']);
         $csrfToken = csrf_token();
 
-        require dirname(__DIR__) . '/views/pages/00_login.php';
+        require dirname(__DIR__) . '/views/pages/login.php';
     }
 
     public function login()
